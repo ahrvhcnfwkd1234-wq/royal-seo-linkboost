@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: seo-linkboost
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: python linkboost.py
+    cronJobs:
+      - name: daily-ping
+        schedule: "0 2 * * *"
+        command: python linkboost.py
